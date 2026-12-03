@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile85
+    container_name: prog-web-TP3Animalerie-php-mvc
+    ports:
+      - "81:80"
+    volumes:
+      - ..:/var/www/html/ # ou copier le code dans le fichier Dockerfile82 ou Dockerfile85

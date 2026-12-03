@@ -1,0 +1,37 @@
+FROM php:8.5-apache
+
+
+
+# 2. Modifie la configuration d'Apache pour autoriser le .htaccess (AllowOverride All)
+RUN sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
+
+# 1. Installation de SQLite3 côté système (optionnel mais recommandé pour les outils CLI)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    $PHPIZE_DEPS \
+    sqlite3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. Installation et activation de Xdebug (Le driver pdo_sqlite est déjà inclus par défaut)
+RUN pecl install xdebug \
+    && docker-php-ext-enable xdebug
+
+# 3. Copie de votre configuration Xdebug
+COPY xdebug.ini $PHP_INI_DIR/conf.d/docker-php-ext-xdebug.ini
+
+# 4. Définition du répertoire de travail
+WORKDIR /var/www
+
+# Astuce SQLite : Donner la propriété à l'utilisateur PHP pour éviter les erreurs "Database is locked" ou "Read-only"
+RUN chown -R www-data:www-data /var/www
+
+RUN a2enmod rewrite
+RUN sed -i '/<Directory \/var\/www\/html>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/sites-available/000-default.conf \
+    || sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+
+
+
+# Charger l'application en la copiant avec cette ligne (s'il n'y a pas de port mapping dans le compose.yaml)
+#COPY ../ /var/www/html
+
+# Expose port 80 for Apache
+EXPOSE 80

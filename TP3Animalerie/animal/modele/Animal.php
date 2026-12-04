@@ -2,17 +2,21 @@
 
 class Animal
 {
-private String $sorte;
-private float $cout;
-private int $idProprio;
+    private string $sorte;
+    private float $cout;
+    private int $idProprio;
+    const SORTANIMAL = ["chat", "chien", "hamster", "poisson"];
+    const TAXE = 1.14975;
+    const IDANIMALERIE = 1;
 
 
-public function __construct(String $sorte, float $cout, int $idProprio ){
+    public function __construct(string $sorte, float $cout, int $idProprio = self::IDANIMALERIE)
+    {
 
-    $this->sorte = $sorte;
-    $this->cout = $cout;
-    $this->idProprio = $idProprio;
-}
+        $this->sorte = $sorte;
+        $this->cout = $cout;
+        $this->idProprio = $idProprio;
+    }
 
     public function getSorte(): string
     {
@@ -21,7 +25,10 @@ public function __construct(String $sorte, float $cout, int $idProprio ){
 
     public function setSorte(string $sorte): void
     {
+
         $this->sorte = $sorte;
+
+
     }
 
     public function getCout(): float
@@ -31,7 +38,10 @@ public function __construct(String $sorte, float $cout, int $idProprio ){
 
     public function setCout(float $cout): void
     {
+
         $this->cout = $cout;
+
+
     }
 
     public function getIdProprio(): int
@@ -44,20 +54,33 @@ public function __construct(String $sorte, float $cout, int $idProprio ){
         $this->idProprio = $idProprio;
     }
 
-function valideAnimal(String $sorte, float $cout):?array{
-    $retMessage=null;
-$sortAnimal=["chat", "chien", "hamster", "poisson"];
-    if ($cout<=0 && $cout>=5000){
-        $retMessage['cout'] = "Le coût doit être entre 0$ et 5000$";
+    public function validerSorte(string $sorte): ?array
+    {
+        $retMessage = null;
+
+        if (!in_array(strtolower(trim($sorte)), self::SORTANIMAL)) {
+            $retMessage['sorte'] = "L'espèce doit être comprise parmi (chat, chien, hamster,poisson)";
+        }
+        return $retMessage;
     }
-    if(in_array($sorte,$sortAnimal)){
-        $retMessage['sorte'] = "L'espèce doit être comprise parmi (chat, chien, hamster,
-poisson)";
+
+    public function validerCout(float $cout): ?array
+    {
+        $retMessage = null;
+
+        if ($cout < 0 || $cout > 5000) {
+            $retMessage['cout'] = "Le coût doit être entre 0$ et 5000$";
+        }
+
+        return $retMessage;
     }
 
 
-    return $retMessage;
-}
+    public function calculerCoutTTC(): float
+    {
 
+        $coutTTC = round(($this->cout * self::TAXE), 2);
+        return $coutTTC;
+    }
 
 }

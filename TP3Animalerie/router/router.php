@@ -4,7 +4,7 @@ declare(strict_types=1); // pour forcer un typage plus fort PHP 7+
 
 // ROUTING Détermine l'action à faire en fonction de l'URI
 // On enlève les paramètres
-$url = $_Server['REQUEST_URI'] = explode('?', $_SERVER['REQUEST_URI']);//on enlève les paramètres
+$url = explode('?', $_SERVER['REQUEST_URI']);
 //on enleve la partie connue
 $segments = explode('/', $url[0]);
 array_shift($segments);// on enlève le segment vide au début
@@ -20,16 +20,17 @@ if (count($segments) === 1) {
 $param = count($url) > 1 ? $url[1] : "";
 
 switch (array_shift($segments)) { // shift retourne le premier item et le retire du tableau
-    case "client":
-        controleClient($segments, $param);
-        break;
+ //   case "client":
+    //    controleClient($segments, $param);
+   //     break;
     case "animal":
         controleAnimal($segments, $param);
         break;
-    default:
-        controlInfo($segments, $param);
-        break;
-} // le bon controleur est dans le premier segment
+ default:
+     controleAnimal([], $param);
+      break;
+}
+
 
 
 /**
@@ -56,17 +57,18 @@ function controleClient(array $segments, string $param)
 
 function controleAnimal(array $segments, string $param)
 {
-    require_once __DIR__ . "/../animal/controleur/animalControleur.php";
-    switch (array_shift($segments)) { // le bon endpoint est dans le second segemtn
+    require_once __DIR__ . "/../animal/controleur/ControleurAnimalerie.php";
+    switch (array_shift($segments)) {
+        case null:
         case '': // s'il n'y a pas d'URI, on affiche le site
         case 'affiche-tout':
-            afficheBonbon([]);
+            afficheAnimaux();
             break;
         case 'affiche-ajoute-animal-form':
-            afficheAjouteBonbonForm([]);
+            afficheAjouteAnimalForm([]);
             break;
         case 'enregistre-animal':
-            enregistreBonbon([]);
+            creerAnimaux();
             break;
     }
 }

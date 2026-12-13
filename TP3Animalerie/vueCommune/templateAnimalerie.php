@@ -20,9 +20,9 @@ function templateAnimalerie(callable $corps, array $donnees){
         <?= $donnees['titre'] ?></br>
 
         <a href="http://localhost:81/index.php/animal/affiche-animal">Liste des animaux  </a></br>
-        <a href="http://localhost:81/index.php/animal/affiche-ajoute-animal-form">Ajouter un animal</a>
+        <a href="http://localhost:81/index.php/animal/affiche-ajoute-animal-form">Ajouter un animal</a></br>
         <a href="http://localhost:81/index.php/client/affiche-client">affichage client </a></br>
-        <a href="http://localhost:81/index.php/client/ajout-client">Ajout client</a>
+        <a href="http://localhost:81/index.php/client/ajout-client">Ajout client</a></br>
     </footer>
 
     </body>

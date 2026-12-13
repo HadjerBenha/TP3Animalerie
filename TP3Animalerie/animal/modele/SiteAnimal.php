@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . "/Bonbon.php";
+require_once __DIR__ . "/Animal.php";
 require_once __DIR__ . "/../../dbAnimal/PDOAssistant.php";
 
 class SiteAnimal
@@ -11,49 +11,37 @@ class SiteAnimal
     public function __construct()
     {
         $this->pdoChargeur = new PDOAssistant();
-        //$this->pdoChargeur->chargeModele();
+
     }
 
 
-    function creeBonbon(string $nom, float $cout): ?array
+    function creeAnimal(string $sorte, float $cout, int $idProprio = Animal::IDANIMALERIE): ?array
     {
         return $this->pdoChargeur->executeRequete(
-            "INSERT INTO animal(nom,cout) VALUES(?,?)", $nom, $cout);
+            "INSERT INTO animal(sorte,cout, idProprio) VALUES(?,?,?)", $sorte, $cout, $idProprio);
     }
 
-    function retrouveToutBonbons(): array
+    function retrouveToutLesAnimaux(): array
     {
         $retVal = [];
         $reponse = $this->pdoChargeur->executeRequete("SELECT * FROM animal");
         if (array_key_exists("resultat", $reponse)) {
-            foreach ($reponse["resultat"] as $bonbonFromBD) {
-                $retVal[] = new Bonbon($bonbonFromBD["nom"], $bonbonFromBD["cout"]);
+            foreach ($reponse["resultat"] as $animalFromBD) {
+                $retVal[] = new Animal($animalFromBD["sorte"], (float)$animalFromBD["cout"], (int)$animalFromBD["idProprio"]);
             }
         }
         return $retVal;
     }
 
-    function retrouveToutBonbonFixe()
-    {
-        require_once __DIR__ . "/Bonbon.php";
-        return [
-            new bonbon("M&M", 3.45),
-            new bonbon("Mars", 1.99),
-            new bonbon("Jujube", 0.15),
-            new bonbon("Sweet16", 5.49),
-        ];
-    }
 
-    static function valideBonbon(string $nom, float $cout): ?array
+    static function valideNombre($nombre): ?array
     {
         $retMessage = null;
-        $tailleNom = mb_strlen($nom);
-        if ($tailleNom <= 2) {
-            $retMessage['nom'] = "nom trop cours: moins de 3 caractère ";
+
+        if ($nombre < 1 || $nombre > 10) {
+            $retMessage['nombre'] = "le nombre d'animaux à ajouter  doit être entre 1 et 10";
         }
-        if ($cout < 0) {
-            $retMessage['cout'] = "cout négatif ";
-        }
+
         return $retMessage;
     }
 }

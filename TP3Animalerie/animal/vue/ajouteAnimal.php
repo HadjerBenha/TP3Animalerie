@@ -1,36 +1,37 @@
 <?php
-function afficheAjouteBonbonView(array $informations)
+require_once __DIR__ . "/../modele/Animal.php";
+function creerAnimalView(array $informations)
+
 {
     ?>
-        <h3> Saisissez les informations pour le nouveau bonbon.</h3>
-    <form action="/index.php/bonbon/enregistre-bonbon" method="post">
+        <h3> Saisissez les informations pour le nouvel animal</h3>
+    <form action="/index.php/animal/enregistre-animal" method="post">
 
 <!--         erreur de bd : -->
         <?php if (array_key_exists('erreur-bd',$informations)) {
             echo "<span style='color:red'>{$informations['erreur-bd']}</span><br>";
         } ?>
 
-        <label for="nom">Nom :</label>
-        <?php if (array_key_exists('erreur-nom',$informations)) {
-            echo "<span style='color:red'>{$informations['erreur-nom']}</span><br>";
+        <label for="sorte">Espèce :</label>
+        <?php if (array_key_exists('erreur-sorte',$informations)) {
+            echo "<span style='color:red'>{$informations['erreur-sorte']}</span><br>";
         } ?>
-        <input type="text" name="nom" placeholder="nom"
-               value="<?= array_key_exists('vieuxNom', $informations) ? $informations['vieuxNom'] : ""; ?>"> </br>
+        <input  name="sorte" id="sorte"
+               value="<?= array_key_exists('vieuxSorte', $informations) ? $informations['vieuxSorte'] : ''; ?>"> <br>
 
-        <label for="cout">cout :</label>
-        <?php if (array_key_exists('erreur-cout',$informations)) {
-            echo "<span style='color:red'>{$informations['erreur-cout']}</span><br>";
+        <label for="nombre">Nombre :</label>
+        <?php if (array_key_exists('erreur-nombre',$informations)) {
+            echo "<span style='color:red'>{$informations['erreur-nombre']}</span><br>";
         } ?>
-        <input type="text" name="cout" placeholder="1.99"
-               value=<?= array_key_exists('vieuxCout', $informations) ? $informations['vieuxCout'] : "" ?>
+        <input type="number" name="nombre" id="nombre" min="1" max="10" placeholder="1"
+               value="<?= array_key_exists('vieuxNombre', $informations) ? $informations['vieuxNombre'] : '' ?>"
         ><br>
 
 
 
         <button type="submit" name="ajoute">Ajouter</button>
-        <button type="submit" name="annule">Annuler</button>
+        <a href="/index.php/animal/affiche-tout">Annuler</a>
     </form>
-    <script src="../../client/vue/js/valide.js" defer></script>
     <?php
 }
 

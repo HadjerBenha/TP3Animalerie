@@ -5,8 +5,8 @@ class PDOAssistant
 {
 
     private $pdo;
-    const dsn = "sqlite:" . __dir__ . "/formatif10.sqlite";
-    const sqlFile = __DIR__ . '/formatif10.sql';
+    const dsn = "sqlite:" . __dir__ . "/animalerie.sqlite";
+    const sqlFile = __DIR__ . '/tp3Animalerie.sql';
 
     public function __construct(bool $isExecuteCreationscript = false)
     {
@@ -17,21 +17,7 @@ class PDOAssistant
 
     }
 
-    function chargeInformations(): InfoModele
-    {
-        $sql = "select * from information";
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute();
 
-        $informations = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $info = [];
-        foreach ($informations as $information) {
-            $info[] = $information;
-        }
-
-        return $info;
-    }
 
     public function executeRequete(string $sql, ...$params): array
     {

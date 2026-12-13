@@ -54,7 +54,7 @@ class Animal
         $this->idProprio = $idProprio;
     }
 
-    public function validerSorte(string $sorte): ?array
+    public static function validerSorte(string $sorte): ?array
     {
         $retMessage = null;
 
@@ -64,7 +64,7 @@ class Animal
         return $retMessage;
     }
 
-    public function validerCout(float $cout): ?array
+    public static function validerCout(float $cout): ?array
     {
         $retMessage = null;
 

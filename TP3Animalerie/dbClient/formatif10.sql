@@ -1,26 +1,18 @@
 -- schema.sql
 
--- Création de la table utilisateurs
-CREATE TABLE IF NOT EXISTS utilisateur (
-                                            id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                            nom TEXT NOT NULL,
-                                            email TEXT NOT NULL UNIQUE,
-                                            cree_le DATETIME DEFAULT CURRENT_TIMESTAMP
+
+CREATE TABLE IF NOT EXISTS client (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                      nom TEXT NOT NULL,
+                                      cree_le DATETIME DEFAULT CURRENT_TIMESTAMP,
+                                      nombre_animaux INTEGER NOT NULL DEFAULT 0,
+                                      montant_total_paye REAL DEFAULT 0.0
 );
 
--- Création de la table articles
-CREATE TABLE IF NOT EXISTS information (
-                                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                        utilisateur_id INTEGER,
-                                        information TEXT NOT NULL,
-                                        FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id) ON DELETE CASCADE
-    );
+CREATE TABLE IF NOT EXISTS animal (
+                                      id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                      espece_animal TEXT NOT NULL UNIQUE,
+                                      cout_animal REAL NOT NULL
+);
 
-CREATE TABLE IF NOT EXISTS bonbon (
-                                           id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                           nom TEXT NOT NULL UNIQUE,
-                                           cout real
-    );
-
-INSERT OR IGNORE INTO utilisateur (nom, email)
-VALUES ('John Doe', 'john.doe@example.com');
+INSERT OR IGNORE INTO client (nom, nombre_animaux, montant_total_paye)
+VALUES ('John Doe', 1, 50.0);

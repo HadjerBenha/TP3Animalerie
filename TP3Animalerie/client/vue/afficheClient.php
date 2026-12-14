@@ -1,14 +1,14 @@
 <?php
 
-function afficheInfo(array $informations)
+function afficheClient(array $informations)
 {
     ?>
-    <h2>Liste des informations</h2>
+    <h2>Liste des clients</h2>
     <ul>
         <?php
-        $tab = $informations['infos'];
-        for ($i = 0; $i < count($tab); $i++) {
-            echo "<li>  {$tab[$i]} </li>";
+        $tab = $informations['clients'];
+        for ($i = 0; $i < totalAPaye($tab); $i++) {
+            echo "<li>  {$tab[$i]->getNom()} vaut {$tab[$i]->get} </li>";
         }
         ?>
     </ul>

@@ -1,17 +1,27 @@
 <?php
-function afficheAjouteInfoView(array $informations)
+function afficheAjouteClientview(array $informations)
 {
     ?>
-    <form action="/index.php/info/enregistre-info"
+    <form action="/index.php/info/enregistre-client"
           method="post">
 
-        <label for="info">Nouvelle information</label><br>
-        <input type="text" name="info" placeholder="info"
-               value=<?= array_key_exists('oldValue', $informations) ? $informations['oldValue'] : "" ?>
+        <label for="nom">Nom</label><br>
+        <input type="text" name="nom" placeholder="nom"
+               value=<?= array_key_exists('viewNom', $informations) ? $informations['viewNom'] : "" ?>
         ><br>
         <?php if (array_key_exists('erreur',$informations)) {
-            echo "<span style='color:red'>{$informations['erreur']}</span><br>";
+            echo "<span style='color:red'>{$informations['erreur-nom']}</span><br>";
         } ?>
+
+
+        <label for="montantTotal">Montant :</label>
+        <?php if (array_key_exists('erreur-montant',$informations)) {
+            echo "<span style='color:red'>{$informations['erreur-montant']}</span><br>";
+        } ?>
+        <input type="text" name="montant" placeholder="275.99"
+               value=<?= array_key_exists('viewMontant', $informations) ? $informations['vieuwMontant'] : "" ?>
+        ><br>
+
         <button type="submit" name="ajoute">Ajouter</button>
         <button type="submit" name="annule">Annuler</button>
     </form>

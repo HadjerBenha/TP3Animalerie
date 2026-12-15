@@ -2,9 +2,9 @@
 
 class client
 {
-    public  String $nom;
-    public float  $totalAPaye;
-    public  array $listeAnimaux=[];
+    private string $nom;
+    private float $totalAPaye;
+    private array $listeAnimaux = [];
 
     /**
      * @param String $nom
@@ -46,19 +46,18 @@ class client
         $this->listeAnimaux = $listeAnimaux;
     }
 
-    public function compterValeurAnimaux(array $valeurAnimaux)
+    public function compterValeurAnimaux()
 
     {
-        $total=0.0;
-        foreach ($valeurAnimaux as $animaux) {
+        $total = 0.0;
+        foreach ($this->listeAnimaux as $animaux) {
 
-            $total+= $animaux->getTotalAPaye();
+            $total += $animaux->getCout();
 
         }
-
+        $this->totalAPaye = $total;
+        return $total;
     }
-
-
 
 
 }

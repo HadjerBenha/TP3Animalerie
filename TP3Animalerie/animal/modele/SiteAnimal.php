@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . "/Animal.php";
-require_once __DIR__ . "/../../dbAnimal/PDOAssistant.php";
+require_once __DIR__ . "/../../dbClient/PDOAssistant.php";
 
 class SiteAnimal
 {

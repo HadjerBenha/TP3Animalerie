@@ -19,8 +19,8 @@ function templateAnimalerie(callable $corps, array $donnees)
     <nav>
         <a href="http://localhost:81/index.php/animal/affiche-tout">Liste des animaux </a>
         <a href="http://localhost:81/index.php/animal/affiche-ajoute-animal-form">Ajouter un animal</a>
-        <a href="http://localhost:81/index.php/client/affiche-client">affichage client </a>
-        <a href="http://localhost:81/index.php/client/ajout-client">Ajout client</a>
+        <a href="http://localhost:81/index.php/client/affiche-tout">affichage client </a>
+        <a href="http://localhost:81/index.php/client/affiche-ajoute-client-form">Ajout client</a>
     </nav>
 
 

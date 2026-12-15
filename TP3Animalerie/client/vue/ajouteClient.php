@@ -2,11 +2,11 @@
 function afficheAjouteClientview(array $informations)
 {
     ?>
-    <form action="/index.php/info/enregistre-client"
+    <form action="/index.php/client/ajout-client"
           method="post">
 
         <label for="nom">Nom</label><br>
-        <input type="text" name="nom" placeholder="nom"
+        <input type="text" name="nom" placeholder="nom_client"
                value=<?= array_key_exists('viewNom', $informations) ? $informations['viewNom'] : "" ?>
         ><br>
         <?php if (array_key_exists('erreur',$informations)) {
@@ -18,7 +18,7 @@ function afficheAjouteClientview(array $informations)
         <?php if (array_key_exists('erreur-montant',$informations)) {
             echo "<span style='color:red'>{$informations['erreur-montant']}</span><br>";
         } ?>
-        <input type="text" name="montant" placeholder="275.99"
+        <input type="text" name="montant_client" placeholder="275.99"
                value=<?= array_key_exists('viewMontant', $informations) ? $informations['vieuwMontant'] : "" ?>
         ><br>
 

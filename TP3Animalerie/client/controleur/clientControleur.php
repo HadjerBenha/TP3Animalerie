@@ -2,22 +2,14 @@
 
 // éléments nécessaires au fonctionnement du site
 require_once __DIR__ . '/../modele/SiteClient.php';
-require_once __DIR__ . '/../modele/SiteInfoBD.php';
-
 
 //Récupération du modèle avec la session.
-function prepareDonnees()
+function chargeModele():array
 {
-    $modele = chargeModele();
-    //préparation des infos à afficher
-    $informations['titre'] = "Site de pratique PHP";
-    $informations['modele'] = $modele;
-    $informations['date'] = date('d/m/Y');
-    return $informations;
+    $siteClient = new SiteClient();
+    //recupere clients  depuis Bd
+    return  $siteClient->retrouveToutClient();
 }
-
-
-
 
 /** Affichage de la vue principale
  * @param $modele les données/informations pour la vue
@@ -26,9 +18,9 @@ function prepareDonnees()
 function affiche(?array $segments, ?string $param): void
 {
     // on affiche la vue
-    require_once __DIR__ . '/../vue/templateInfo.php';
+    require_once __DIR__ . '/../vueCommune/templateAnimal.php';
     require_once __DIR__ . '/../vue/afficheClient.php'; // on l'inclut uniquement si nécessaire
-    template('afficheInfo', prepareInformationsPourAfficherToutesLesInfo());
+    templateAnimalerie('afficheClients', prepareInformationsPourAfficherTousLesClients());
 }
 
 /**
@@ -38,13 +30,13 @@ function affiche(?array $segments, ?string $param): void
  */
 function afficheAjouteForm(array $segments, string $param, bool $erreur = false): void
 {
-    require_once __DIR__ . '/../vue/templateInfo.php';
+    require_once __DIR__ . '/../vueCommune/templateAnimal.php';
     require_once __DIR__ . '/../vue/ajouteClient.php';// on l'inclut uniquement si nécessaire
     if (!$erreur) {
         // on affiche la vue qui permet d'ajouter une nouvelle information
-        template('afficheAjouteInfoView', prepareInformationsPourAfficherToutesLesInfo());
+        templateAnimalerie('afficheAjouteClientsView', prepareInformationsDeBase());
     } else {
-        template('afficheAjouteInfoView', $segments);
+        templateAnimalerie('afficheAjouteClientviewView', prepareInformationsDeBase($segments));
     }
 }
 
@@ -57,59 +49,61 @@ function afficheAjouteForm(array $segments, string $param, bool $erreur = false)
  */
 function enregistreInfo(array $segments, ?string $param): void
 {
-    $siteInfo = new SiteInfoBD();
 
-    if (isset($_POST['ajoute']) && isset($_POST['client'])) {
-        //on récupère l'informtion du formulaire
-        $informations['oldValue'] = $_POST['client'];
+    if (isset($_POST['annule'])) {
+        affiche(null, null);
+        return;
+    }
 
-        //on valide l'information
-        if (valideInfo($informations['oldValue'])) {
+    $siteClient = new SiteClient();
 
-            //si valide on l'ajoute dans le modele et on affiche le tout
-            $reponse = $siteInfo->ajouteInfo($_POST['client']);
-            if ($reponse != null
-                && array_key_exists("message", $reponse)
-                && $reponse['message'] != null) {
 
-                $informations['erreur'] = $reponse['message'];
-            }
+    if (isset($_POST['ajoute'])) {
+
+        // 2. On récupère les données saisies par l'utilisateur
+
+        $nomSaisi = isset($_POST['nom_client']) ? trim($_POST['nom_client']) : '';
+        $montantSaisi = isset($_POST['montant_client']) ? (float)$_POST['montant_client'] : 0.0;
+
+        // On sauvegarde des valeurs
+        $informations['oldValue']['nom'] = $nomSaisi;
+        $informations['oldValue']['montantTotal'] = $montantSaisi;
+
+        // méthode de validation de SiteClient
+
+        $erreurs = $siteClient->valideClient($nomSaisi, $montantSaisi);
+
+        if ($erreurs === null) {
+            // verification +creation
+            $siteClient->creeClient($nomSaisi, $montantSaisi);
+
+            //On affiche la liste des clients
             affiche(null, null);
         } else {
-            //En cas d'erreur, on remet l'information saisie dans le formulaire
-            //pour demander à l'utilisateur de les corriger
-            $informations['erreur'] = "information trop courte";
-            afficheAjouteForm(prepareInformationsDeBase($informations), "", true);
+            // messages erreurs
+            $informations['erreurs_validation'] = $erreurs;
+
+            afficheAjouteForm($informations, "", true);
         }
-    } else if (isset($_POST['annule'])) {
-        affiche(null, null);
     }
 }
 
-function chargeModele(): array
-{
-    $siteInfoBD = new SiteInfoBD();
-    return $siteInfoBD->getInfo();
-}
 
-//Récupération du modèle avec la session.
-function prepareInformationsPourAfficherToutesLesInfo()
+
+
+function prepareInformationsPourAfficherTousLesClients():array
 {
-    $siteInfo = new SiteInfoBD();
+
     $informations = [];
-    $informations["infos"] = $siteInfo->getInfo();
+    $informations["clients"] = chargeModele();
 
-    return prepareInformationsDeBase($informations); //on complète
+    return prepareInformationsDeBase($informations);
 }
 
-/**
- * prepare les informations utiles pour toutes les pages du site
- * @param array $informations le tableau à complété
- * @return array le tableau complété
- */
+
 function prepareInformationsDeBase(array $informations): array
 {
-    $informations['titre'] = "Site client de pratique PHP";
+    $informations['titre'] = "Site client";
     $informations['date'] = date('d/m/Y');
     return $informations;
 }

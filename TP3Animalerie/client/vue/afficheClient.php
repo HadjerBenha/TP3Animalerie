@@ -7,18 +7,14 @@ function afficheClient(array $informations)
     <ul>
         <?php
         $tab = $informations['clients'];
-        for ($i = 0; $i < totalAPaye($tab); $i++) {
-            echo "<li>  {$tab[$i]->getNom()} vaut {$tab[$i]->get} </li>";
+        for ($i = 0; $i < count($tab); $i++) {
+            echo "<li>  {$tab[$i]->getNom()} vaut {$tab[$i]->getTotalAPaye()}</li>";
         }
         ?>
     </ul>
 
-    <a href="http://localhost:81/index.php/info/affiche-ajoute-info-form">ajouter une information</a></br>
-    <a href="http://localhost:81/index.php/info/affiche-tout">afficher les informations</a>
-<!--    ou-->
-    <button onclick="window.location.href='http://localhost:81/index.php/info/affiche-ajoute-info-form'">ajouter une information
-    </button>
-
+    <a href="http://localhost:81/index.php/client/ajout-client">Ajouter un nouveau client</a><br>
+    <a href="http://localhost:81/index.php/client/affiche-client">la liste des clients</a>
 
     <?php
 }

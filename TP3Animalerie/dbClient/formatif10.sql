@@ -9,8 +9,10 @@ CREATE TABLE IF NOT EXISTS client (id INTEGER PRIMARY KEY AUTOINCREMENT,
 
 CREATE TABLE IF NOT EXISTS animal (
                                       id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                      espece_animal TEXT NOT NULL UNIQUE,
-                                      cout_animal REAL NOT NULL
+                                      sorte TEXT NOT NULL,
+                                      cout REAL NOT NULL,
+                                      idProprio INTEGER NOT NULL DEFAULT 1,
+                                      FOREIGN KEY (idProprio) REFERENCES client(id)
 );
 create table if not exists table_commune(
                                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -25,8 +27,8 @@ create table if not exists table_commune(
 INSERT OR IGNORE INTO client (nom, nombre_animaux, montant_total_paye)
 VALUES ('John Doe', 1, 50.0),
        ('Myrian Trore', 2, 100.0),
-       ,('Josiane koffi', 4, 150.0),
-       ,('christian Tremblay', 3, 250.0),
+       ('Josiane koffi', 4, 150.0),
+       ('christian Tremblay', 3, 250.0),
        ('Hugues Yaya', 1, 50.0),
        ('mireille dalou', 4, 450.0),
        ('Carine Behou', 6, 650.0),

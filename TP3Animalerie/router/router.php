@@ -20,9 +20,9 @@ if (count($segments) === 1) {
 $param = count($url) > 1 ? $url[1] : "";
 
 switch (array_shift($segments)) { // shift retourne le premier item et le retire du tableau
- //   case "client":
-    //    controleClient($segments, $param);
-   //     break;
+    case "client":
+      controleClient($segments, $param);
+      break;
     case "animal":
         controleAnimal($segments, $param);
         break;
